@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초한강호담 (楚漢江湖談) — 땅도, 사람도, 마음껏 정복하라</title>
+<meta name="description" content="기원전 206년. 진은 재가 되었고, 천하는 열여덟으로 갈라졌다. 왕들은 전쟁을 하고, 강호는 그 그림자에서 움직인다. 땅도, 사람도, 마음껏 정복하라. 초한지는 그 밑에 깔려 있을 뿐이다.">
+<meta name="theme-color" content="#141210">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramingpresent.com/chohan/">
+<meta property="og:title" content="초한강호담 (楚漢江湖談)">
+<meta property="og:description" content="기원전 206년. 왕들은 전쟁을 하고, 강호는 그 그림자에서 움직인다. 땅도, 사람도, 마음껏 정복하라. 83명 · 시작 상황 12 · 매 답변 끝의 강호록.">
+<meta property="og:image" content="https://ramingpresent.com/chohan/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141210; --ink2:#1c1915; --ink3:#26211b;
+  --paper:#e3d1a0; --paper2:#c9b27a; --paper3:#a88d4f; --cream:#f3e4b5;
+  --red:#b4322b; --red2:#8d231d; --jade:#3f7a63; --jade2:#bfe3d2; --gold:#c9a646;
+  --tx:#e7d9b8; --dim:#b8a98a; --mute:#8a7a60;
+  --serif:'Noto Serif KR','Nanum Myeongjo','Batang',serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  --slip:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.05) 10px 12px,transparent 12px 22px),linear-gradient(180deg,#e3d1a0,#c9b27a 55%,#a88d4f);
+  --cord:linear-gradient(90deg,#5b1612,#9a2a22 20%,#5b1612 40%,#9a2a22 60%,#5b1612 80%,#9a2a22);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--tx);font-family:var(--serif);font-size:16.5px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:var(--grain);opacity:.18;mix-blend-mode:screen;z-index:0}
+main{position:relative;z-index:1;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.sec{padding:84px 0}
+.sec.alt{background:var(--ink2)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.eyebrow .seal{width:30px;height:30px;border-radius:5px;background:linear-gradient(180deg,#c43b32,#8d231d);color:#fbe9d6;display:grid;place-items:center;font-size:14px;font-weight:700;border:2px solid #f1d7c0;box-shadow:0 2px 0 #5a1511;letter-spacing:0}
+h2{font-size:clamp(28px,4.6vw,42px);letter-spacing:.12em;margin-bottom:14px;color:var(--cream)}
+h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font-weight:400;margin-top:6px}
+.lead{color:var(--dim);max-width:720px;margin:0 0 30px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--red);background:linear-gradient(180deg,#c43b32,#8d231d);color:#fff;box-shadow:0 2px 0 #5a1511;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--paper3);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.chip{display:inline-block;font-size:12.5px;line-height:1.5;padding:3px 10px;border-radius:999px;border:1px solid var(--paper3);color:var(--dim)}
+.chip.r{border-color:var(--red);color:#f3b2a8}
+.chip.j{border-color:var(--jade);color:var(--jade2)}
+.cord{height:5px;background:var(--cord);opacity:.85}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:30;background:rgba(20,18,16,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #3a3027}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;min-width:0;font-weight:700;letter-spacing:.1em}
+.brand i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;background:linear-gradient(180deg,#c43b32,#8d231d);color:#fbe9d6;font-style:normal;font-size:13px;border:1.5px solid #f1d7c0}
+.nav{display:flex;gap:16px;margin-left:auto;font-size:14px}
+.nav a{text-decoration:none;color:var(--dim)}
+.nav a:hover{color:var(--gold)}
+@media(max-width:900px){.nav{display:none}}
+
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden;padding:96px 0 80px;background:radial-gradient(ellipse at 50% 0%,#2a221a 0%,#141210 60%)}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.hero .kanji{font-size:clamp(44px,9vw,96px);letter-spacing:.3em;color:var(--cream);text-shadow:0 2px 0 #000,0 0 40px rgba(201,166,70,.25);font-weight:900;line-height:1.1}
+.hero h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:.35em;color:var(--gold);margin-top:10px;font-weight:600}
+.hero .sub{font-size:clamp(16px,2.2vw,20px);color:var(--dim);margin:22px auto 0;max-width:680px}
+.hero .sub b{color:var(--cream);font-weight:700}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 30px}
+.hero .btns{justify-content:center}
+.hero .age{margin-top:18px;font-size:12.5px;color:var(--mute);letter-spacing:.2em}
+.jade{width:80px;height:80px;margin:0 auto 10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
+.hero .bar{position:absolute;left:0;right:0;height:5px;background:var(--cord);opacity:.8}
+.hero .bar.t{top:14px}.hero .bar.b{bottom:14px}
+
+/* 두루마리 판 */
+.slip{position:relative;border-radius:14px;padding:22px 18px;background:var(--slip);color:#1c1915;box-shadow:inset 0 0 40px rgba(60,40,10,.25),0 10px 30px rgba(0,0,0,.5);overflow:hidden}
+.slip:before,.slip:after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--cord);opacity:.85}
+.slip:before{top:6px}.slip:after{bottom:6px}
+.slip h3{font-size:19px;letter-spacing:.2em;color:#1c1915;margin-bottom:8px}
+.slip p{margin:0 0 8px;color:#2a241c}
+.slip .k{color:#6a5630;font-size:12px;letter-spacing:.25em;font-weight:600;margin:12px 0 4px}
+
+/* 세 층 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.layer{background:var(--ink3);border:1px solid #3a3027;border-radius:12px;padding:20px 18px}
+.layer h3{font-size:18px;letter-spacing:.15em;color:var(--cream);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.layer .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.layer p{margin:0;color:var(--dim);font-size:15.5px}
+.oath{margin-top:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.oath{grid-template-columns:1fr}}
+.oath ol{margin:0;padding-left:22px;color:#2a241c;font-size:15px}
+.oath li{margin:4px 0}
+.oath li b{color:var(--red2)}
+
+/* 힘의 기준 */
+.ladder{display:flex;gap:4px;margin:10px 0 6px}
+.ladder span{flex:1;height:34px;border-radius:5px;display:grid;place-items:center;font-size:13px;letter-spacing:.05em;border:1px solid rgba(90,70,30,.35);background:rgba(255,255,255,.35);color:#6a5630}
+.ladder span.d{background:linear-gradient(180deg,#bfe3d2,#6fa98f);color:#123;border-color:#3f7a63}
+.ladder span.n{background:linear-gradient(180deg,#f7d9d4,#d6473b);color:#fff;border-color:#8d231d;font-weight:700}
+@media(max-width:640px){.ladder{flex-wrap:wrap}.ladder span{flex:1 1 22%}}
+.rank-note{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:860px){.rank-note{grid-template-columns:repeat(2,1fr)}}
+.rank-note div{background:rgba(255,255,255,.4);border:1px solid rgba(90,70,30,.35);border-radius:8px;padding:9px 10px;font-size:13.5px;color:#2a241c}
+.rank-note b{display:block;color:#1c1915;letter-spacing:.1em;margin-bottom:2px}
+.tide{margin:8px 0 4px}
+.tide .ln{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#2b2b33,#5a4a2a 50%,#b4322b);box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.tide .pin{position:absolute;top:-7px;width:4px;height:30px;background:#fff;border:1px solid #333;border-radius:2px;margin-left:-2px;left:25%}
+.tide .lb{display:flex;justify-content:space-between;font-size:12px;color:#4a3a1a;margin-top:6px}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:860px){.kv2{grid-template-columns:1fr}}
+
+/* 땅 */
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:860px){.map{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.map{grid-template-columns:1fr}}
+.king{background:rgba(255,255,255,.4);border:1px solid rgba(90,70,30,.35);border-radius:8px;padding:9px 11px;font-size:13.5px;color:#2a241c;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.king b{color:#1c1915}
+.king i{width:10px;height:10px;border-radius:50%;flex:none;font-style:normal}
+.king i.c{background:#2b2b33;box-shadow:0 0 0 2px #c9a646 inset}.king i.h{background:#b4322b}.king i.n{background:#8a8a7a}
+.king small{color:#6a5630;font-size:11.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#4a3a1a;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.forces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+@media(max-width:900px){.forces{grid-template-columns:repeat(2,1fr)}}
+.force{background:var(--ink3);border:1px solid #3a3027;border-left:4px solid var(--jade);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--dim)}
+.force b{display:block;color:var(--cream);letter-spacing:.1em;font-size:15.5px}
+.force.clan{border-left-color:var(--gold)}
+.force.cho{border-left-color:#2b2b33}.force.han{border-left-color:var(--red)}
+
+/* 인물 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--paper3);background:transparent;color:var(--dim);font-size:14.5px;letter-spacing:.05em}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#c43b32,#8d231d);color:#fff;border-color:#f1d7c0;box-shadow:0 2px 0 #5a1511}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pc{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--ink3);border:1px solid #3a3027;border-radius:12px;padding:12px;position:relative;transition:transform .12s,border-color .2s}
+.pc:hover{transform:translateY(-2px);border-color:var(--gold)}
+.pc:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:linear-gradient(90deg,#8d231d,#d6473b);opacity:.6}
+.face{width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;border:2px solid #7a5a2a;background:#d9c9a4;display:grid;place-items:center;font-size:20px;color:#4a3a1a;font-weight:700}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.face.cho{border-color:#555}.face.han{border-color:var(--red)}.face.sect{border-color:var(--jade)}.face.clan{border-color:var(--gold)}
+.pc .nm{min-width:0}
+.pc .nm b{font-size:16.5px;color:var(--cream);letter-spacing:.05em}
+.pc .nm b small{font-size:11px;color:var(--mute);margin-left:4px;letter-spacing:0;font-weight:400}
+.pc .nm .tg{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:999px;border:1px solid var(--paper3);color:var(--dim);margin-left:6px;vertical-align:middle}
+.pc .nm em{display:block;font-style:normal;color:var(--gold);font-size:12.5px;letter-spacing:.05em}
+.pc .nm p{margin:3px 0 0;font-size:13px;color:var(--dim);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcount{color:var(--mute);font-size:13px;margin:0 0 14px}
+
+/* 팝업 */
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(10,8,6,.78)}
+.pop .box{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:14px;padding:26px 22px;background:var(--slip);color:#1c1915;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.pop .box:before,.pop .box:after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--cord)}
+.pop .box:before{top:6px}.pop .box:after{bottom:6px}
+.pop .x{position:absolute;right:12px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(90,70,30,.5);background:rgba(255,255,255,.5);font-size:18px}
+.pop .hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.pop .face{width:76px;height:76px;font-size:28px}
+.pop h3{font-size:24px;letter-spacing:.15em}
+.pop h3 small{font-size:13px;color:#6a5630;margin-left:6px;letter-spacing:.05em;font-weight:400}
+.pop .meta{font-size:13px;color:#6a5630}
+.pop .kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px;margin:10px 0 12px}
+.pop .kv div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(90,70,30,.35);padding:4px 0;gap:8px}
+.pop .kv span{color:#6a5630;font-size:12px;flex:none}
+.pop .line{font-size:15.5px;color:#1c1915;background:rgba(255,250,235,.55);border:1px solid rgba(90,70,30,.35);border-radius:8px;padding:12px 14px}
+.pop .note{font-size:12px;color:#6a5630;margin-top:12px}
+
+/* 강호록 */
+.gh{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
+@media(max-width:860px){.gh{grid-template-columns:1fr}}
+.gh .shot{border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.6);background:#0d0c0b;border:1px solid #3a3027}
+.gh .shot img{width:100%}
+.gh .seals{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gh .seals button{width:46px;height:46px;border-radius:6px;background:linear-gradient(180deg,#c43b32,#8d231d);color:#fbe9d6;font-size:14px;font-weight:700;border:2px solid #f1d7c0;box-shadow:0 2px 0 #5a1511,0 4px 8px rgba(0,0,0,.35);letter-spacing:.05em}
+.gh .seals button.wide{width:auto;padding:0 12px}
+.gh .seals button[aria-selected=true]{outline:3px solid rgba(255,255,255,.6);outline-offset:-5px}
+.gh .desc{background:var(--ink3);border:1px solid #3a3027;border-radius:12px;padding:18px 18px}
+.gh .desc h3{color:var(--cream);letter-spacing:.15em;font-size:18px;margin-bottom:6px}
+.gh .desc ul{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:15px}
+.gh .desc li{margin:3px 0}
+.gh .desc .say{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:9px 9px 9px 2px;background:#2a211b;color:#e7d9b8;font-size:13px;border:1px solid #4a3a2a}
+.gh .rules{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:860px){.gh .rules{grid-template-columns:1fr}}
+.gh .rules div{background:rgba(255,255,255,.4);border:1px solid rgba(90,70,30,.35);border-radius:8px;padding:10px 12px;font-size:13.5px;color:#2a241c}
+.gh .rules b{display:block;color:#1c1915;margin-bottom:2px}
+
+/* 시작 상황 */
+.starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.st{background:var(--ink3);border:1px solid #3a3027;border-radius:12px;padding:16px 16px 14px;position:relative}
+.st.main{border-color:var(--gold);background:linear-gradient(180deg,#2a2419,#1f1a14)}
+.st .n{position:absolute;right:12px;top:10px;font-size:12px;color:var(--mute);letter-spacing:.1em}
+.st h3{font-size:19px;color:var(--cream);letter-spacing:.12em}
+.st h3 small{display:block;font-size:12px;color:var(--gold);letter-spacing:.2em;font-weight:400;margin-top:2px}
+.st .when{font-size:12.5px;color:var(--mute);margin:6px 0 4px}
+.st p{margin:6px 0 0;font-size:14px;color:var(--dim);line-height:1.6}
+.st .meet{margin-top:8px;font-size:12.5px;color:var(--jade2)}
+.st .mo{font-size:12px;color:var(--gold)}
+
+/* 알아 두기 */
+.know{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.know{grid-template-columns:1fr}}
+.know div{background:var(--ink3);border:1px solid #3a3027;border-radius:12px;padding:16px 18px;font-size:15px;color:var(--dim)}
+.know b{display:block;color:var(--cream);margin-bottom:4px;letter-spacing:.08em}
+
+/* 끝 */
+.end{text-align:center;padding:90px 0 70px;background:radial-gradient(ellipse at 50% 100%,#2a221a 0%,#141210 60%)}
+.end .kanji{font-size:clamp(34px,6vw,60px);letter-spacing:.3em;color:var(--cream);font-weight:900}
+.end p{color:var(--dim);margin:14px auto 26px;max-width:620px}
+.visits{margin-top:14px;min-height:1.75em;color:var(--gold);font-size:13px}
+.foot{font-size:12px;color:var(--mute);margin-top:20px}
+
+/* 소리 */
+.snd{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px}
+.snd button{width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#2a211b,#1a1410);border:1px solid #4a3a2a;color:#e7d9b8;font-size:20px;box-shadow:0 5px 14px rgba(0,0,0,.5)}
+.snd .ttl{background:rgba(20,18,16,.9);border:1px solid #4a3a2a;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--dim);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snd .ttl.off{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><i>江</i>초한강호담</a>
+  <nav class="nav">
+    <a href="#about">어떤 작품</a><a href="#power">힘의 기준</a><a href="#land">땅과 세력</a><a href="#people">인물 83</a><a href="#record">강호록</a><a href="#starts">시작 상황</a><a href="#know">알아 두기</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- 첫 화면 -->
+<section class="hero">
+  <div class="bar t"></div><div class="bar b"></div>
+  <div class="wrap">
+    <svg class="jade" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="j" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#d9f3e6"/><stop offset=".45" stop-color="#6fa98f"/><stop offset="1" stop-color="#2f5f4c"/></radialGradient></defs><path d="M32 3c3 7 8 9 15 9-3 6-3 11 1 17-6 2-10 6-12 13-3-6-7-10-13-12 4-6 4-12 1-18 7 0 11-2 8-9z" fill="url(#j)" stroke="#1f3f33" stroke-width="1.2"/><circle cx="32" cy="22" r="4" fill="#15161a" opacity=".7"/><text x="32" y="36" text-anchor="middle" font-size="9" font-family="serif" fill="#0f2a22" font-weight="700">俠</text><path d="M31 42v8c0 3-3 5-3 9M33 42v8c0 3 3 5 3 9M32 42v18" stroke="#8d231d" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M26 58c2 3 10 3 12 0" stroke="#8d231d" stroke-width="2" fill="none"/></svg>
+    <div class="kanji">楚漢江湖談</div>
+    <h1>초한강호담</h1>
+    <p class="sub">기원전 206년. 진(秦)은 재가 되었고, 천하는 열여덟으로 갈라졌다.<br>왕들은 전쟁을 하고, 강호는 그 그림자에서 움직인다.<br><b>땅도, 사람도, 마음껏 정복하라.</b> 초한지는 그 밑에 깔려 있을 뿐이다.</p>
+    <div class="chips"><span class="chip r">성인 전용</span><span class="chip">전원 여성 · 83명</span><span class="chip">시작 상황 12</span><span class="chip j">매 답변 끝의 강호록</span><span class="chip">역사는 빌릴 뿐, 결말은 열려 있다</span></div>
+    <div class="btns"><a class="btn" data-play="luna" href="#">루나톡에서 하기</a><a class="btn ghost" data-play="eden" href="#">에덴챗에서 하기</a></div>
+    <div class="age">19 · 등장인물은 모두 20세 이상의 성인이에요</div>
+  </div>
+</section>
+<div class="cord"></div>
+
+<!-- 어떤 작품 -->
+<section class="sec" id="about"><div class="wrap">
+  <div class="eyebrow"><span class="seal">一</span>어떤 작품인가요</div>
+  <h2>왕은 전쟁을 하고, 문파는 전장 밖에서 움직이고, 세가는 사병을 든다</h2>
+  <p class="lead">기원전 206년 3월. 항우는 함양을 불태우고 팽성으로 돌아가 서초패왕을 칭했고, 유방은 한중의 한왕으로 밀려나 잔도를 태웠다. 그 사이를 세 층의 사람들이 채워요. 당신은 그 어디에서든 시작할 수 있어요 — 초의 낭중, 한의 신참, 세가의 자식, 정파 제자, 마교의 사람, 개방의 거지, 밥집 주인, 아니면 아무것도 정하지 않은 사람.</p>
+  <div class="grid3">
+    <div class="layer"><h3><i class="dot" style="background:#555;box-shadow:0 0 0 2px var(--gold) inset"></i>왕 · 초와 한과 열여섯</h3><p>항우 · 유방과 열여덟 왕. 전쟁을 하고 땅을 나눈다. 당신이 이쪽 자리면 맹은 당신을 묶지 않고, 대신 무림의 힘을 빌릴 때마다 벽에 부딪힌다.</p></div>
+    <div class="layer"><h3><i class="dot" style="background:var(--jade)"></i>문파 · 구파일방 + 마교</h3><p>소림 · 무당 · 화산 · 아미 · 청성 · 곤륜 · 공동 · 점창 · 종남 · 개방, 그리고 마교. 함양의 맹에 묶여 깃발 아래 서지 못한다. 그래서 호위 · 밀서 · 암살 · 식량길 끊기 — 전장 밖에서만 움직인다.</p></div>
+    <div class="layer"><h3><i class="dot" style="background:var(--gold)"></i>세가 · 땅을 가진 집안 다섯</h3><p>남궁 · 사천당가 · 제갈 · 하북팽가 · 모용. 맹에 서명하지 않았다. 사병을 들고 전장에 선다. 문파는 세가를 「맹을 안 지키는 자들」로, 세가는 문파를 「땅도 없는 산사람」으로 본다.</p></div>
+  </div>
+  <div class="oath">
+    <div class="slip">
+      <h3>咸陽之盟 · 함양의 맹</h3>
+      <p>진이 무너지던 겨울, 열한 문파의 장문인이 불탄 아방궁 터에 모여 맹세했어요. 「우리는 왕을 위해 싸우다 왕과 함께 죽었다. 다음 왕을 위해서는 죽지 않는다.」</p>
+      <ol>
+        <li>무림인은 어느 왕의 군대 앞에도 서지 않는다. 전장에서 칼을 든 자는 열한 세력이 함께 벤다.</li>
+        <li>왕의 녹을 먹지 않는다.</li>
+        <li>산문 안에서는 왕의 법이 멈춘다.</li>
+        <li>문파끼리의 싸움은 전장 밖에서, 사람끼리.</li>
+        <li><b>왕의 일에 손을 대는 자는 제 손으로 댄다.</b> 문파의 이름을 걸지 않는다. — 이 한 줄이 모든 회색을 만든다.</li>
+        <li>맹을 지키는 일은 소림이 맡되, 열한 세력에서 한 자루씩 뽑은 맹검 열한 자루가 함께 간다.</li>
+        <li>맹은 다음 함양이 설 때까지다. 누가 천하를 통일하면 끝난다.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="layer" style="margin-bottom:14px"><h3>역사는 빌릴 뿐</h3><p>인물의 성격과 지금 서 있는 자리만 역사에서 가져와요. 앞일은 아무것도 정해져 있지 않아요. 한신은 아직 초의 문지기이고, 의제는 아직 살아 있어요. 한신이 한으로 갈지, 범증이 쫓겨날지, 해하에 노래가 울릴지 — 전부 이야기 안에서 정해지고, 당신이 끼면 길이 갈려요.</p></div>
+      <div class="layer" style="margin-bottom:14px"><h3>정복은 둘</h3><p>땅은 <b style="color:var(--cream)">판세</b>로, 사람은 <b style="color:var(--cream)">마음</b>으로 보여요. 매 답변 끝의 강호록이 곧 전리품 창이에요. 가볍고 시원하게 — 경공 · 검기 · 내공 대결은 눈부시게, 왕과 장문인은 예쁘고 선명하게.</p></div>
+      <div class="layer"><h3>밑바닥</h3><p>토사구팽 · 사면초가 · 배수진. 초한지의 비극은 깊이 들어간 사람에게만 보이는 밑바닥이에요. 모드로 가르지 않아요. 이야기가 깊어지는 만큼 저절로 드러나요.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 힘의 기준 -->
+<section class="sec alt" id="power"><div class="wrap">
+  <div class="eyebrow"><span class="seal">二</span>힘의 기준</div>
+  <h2>경지 여덟 계단, 판세 백 눈금<small>무협을 처음 읽어도 되는 자리</small></h2>
+  <p class="lead">숫자로 재지 않아요. 경지는 「무엇이 되는가」로 보이고, 한 계단 차이는 「이길 수 있다」, 두 계단은 「도망칠 수 있다」, 세 계단은 「서 있는 것도 허락받아야 한다」예요.</p>
+  <div class="slip">
+    <h3>境地 · 경지</h3>
+    <div class="ladder"><span class="d">삼류</span><span class="d">이류</span><span class="n">일류</span><span>절정</span><span>초절정</span><span>화경</span><span>현경</span><span>생사경</span></div>
+    <p style="font-size:13px;color:#6a5630;margin:0 0 6px">시작은 문파 제자 이류 · 세가의 자식 일류 · 그 밖에 삼류. 한 번에 한 계단씩, 깨달음 · 실전 · 비급 · 사부로만 올라요.</p>
+    <div class="rank-note">
+      <div><b>삼류 · 이류</b>검을 쥘 줄 안다 → 내공이 돌기 시작한다. 병사 둘에서 열.</div>
+      <div><b>일류 · 절정</b>벽을 타고, 검에 기운이 묻는다 → 검기. 화살을 쳐 낸다. 강호에 이름이 돈다.</div>
+      <div><b>초절정 · 화경</b>지붕에서 지붕으로 → 맨손으로 검을 받고 장풍을 쏜다. 천 명 속을 걷는다.</div>
+      <div><b>현경 · 생사경</b>만 명이 길을 비킨다. 이 세계에 셋뿐 — 항우 · 마교 교주 혈라 · 소림 방장 혜정.</div>
+    </div>
+    <div class="k">내공 · 세(勢)</div>
+    <p>무림인은 <b>내공</b>(경지 안에서 찬 정도, 0~100)을, 무림인이 아닌 자리는 <b>세</b>(사람 · 돈 · 병력의 크기)를 같은 칸에 둬요. 급히 쌓으면 주화입마. 독과 암기는 경지를 무시하고, 전장에서는 화경도 화살 백 발 앞에서 물러나요.</p>
+  </div>
+  <div class="kv2">
+    <div class="slip">
+      <h3>版勢 · 판세</h3>
+      <div class="tide"><div class="ln"><div class="pin"></div></div><div class="lb"><span>초의 천하 0</span><span><b>25</b> · 패왕의 시대</span><span>100 한의 천하</span></div></div>
+      <p style="font-size:14px">세상의 기울기예요. 당신의 성적표가 아니에요. 큰 사건에서만 10 안에서 움직이고, 움직이면 반드시 풍문 한 줄이 벽에 붙어요. 당신이 가만히 있어도 세상은 흘러가요 — 열 답변쯤 세상과 무관한 자리에 머물면 가장 가까운 사건이 조용히 터져요.</p>
+      <p style="font-size:13px;color:#6a5630;margin:0">0 초의 세상 · 16 패왕의 시대 · 36 두 왕의 시대 · 56 한이 기운다 · 76 해하가 보인다 · 96 천하 통일</p>
+    </div>
+    <div class="slip">
+      <h3>마음 · 호칭이 움직였다</h3>
+      <p style="font-size:14px">만난 사람마다 마음(0~100)이 홍실로 보여요. 20 아는 사이 · 40 벗 · 60 신뢰 · 80 연인. 이 작품의 관계 신호는 숫자보다 <b>호칭</b>이에요 — 「소저」가 이름이 되고, 이름이 「당신」이 되는 순간을 장면으로 써요. 항우는 끝까지 「너」. 「네 이름이 뭐라 했지」가 나오면 큰 사건이에요.</p>
+      <p style="font-size:13px;color:#6a5630;margin:0">서로 마음을 확인한 사람은 당신 말고 누구와도 연애하지 않아요. 여럿과 사귈 수 있고, 들키면 삐지고 질투하고 경쟁하되 파국으로 가지 않아요.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 땅과 세력 -->
+<section class="sec" id="land"><div class="wrap">
+  <div class="eyebrow"><span class="seal">三</span>땅과 세력</div>
+  <h2>열여덟 왕, 열한 세력, 다섯 집안<small>기원전 206년의 지도</small></h2>
+  <p class="lead">항우가 함양에서 그은 선이에요. 중심에 패왕, 서쪽 구석에 한왕, 그 사이에 열여섯. 그 땅 위에 문파의 산문과 세가의 장원이 얹혀 있어요.</p>
+  <div class="slip">
+    <h3>十八王 · 열여덟 왕</h3>
+    <div class="map">
+      <div class="king"><span><b>서초패왕 항우</b><br><small>팽성 · 천하의 배꼽</small></span><i class="c"></i></div>
+      <div class="king"><span><b>한왕 유방</b><br><small>남정(한중) · 잔도 너머</small></span><i class="h"></i></div>
+      <div class="king"><span><b>옹왕 장한</b><br><small>폐구 · 관중 서쪽</small></span><i class="n"></i></div>
+      <div class="king"><span><b>새왕 사마흔</b><br><small>역양 · 관중 동쪽</small></span><i class="n"></i></div>
+      <div class="king"><span><b>적왕 동예</b><br><small>고노 · 관중 북쪽</small></span><i class="n"></i></div>
+      <div class="king"><span><b>서위왕 위표</b><br><small>평양 · 황하 동쪽</small></span><i class="n"></i></div>
+      <div class="king"><span><b>하남왕 신양</b><br><small>낙양 · 소림의 숭산</small></span><i class="c"></i></div>
+      <div class="king"><span><b>한왕(韓) 한성</b><br><small>양적 · 장량의 고향</small></span><i class="n"></i></div>
+      <div class="king"><span><b>은왕 사마앙</b><br><small>조가 · 황하 북쪽</small></span><i class="n"></i></div>
+      <div class="king"><span><b>대왕 조헐</b><br><small>대 · 진여가 뒤에</small></span><i class="n"></i></div>
+      <div class="king"><span><b>상산왕 장이</b><br><small>양국 · 하북팽가</small></span><i class="c"></i></div>
+      <div class="king"><span><b>구강왕 영포</b><br><small>육 · 점창과 거래</small></span><i class="c"></i></div>
+      <div class="king"><span><b>형산왕 오예</b><br><small>주 · 남쪽 산</small></span><i class="n"></i></div>
+      <div class="king"><span><b>임강왕 공오</b><br><small>강릉 · 제갈의 융중</small></span><i class="n"></i></div>
+      <div class="king"><span><b>요동왕 한광</b><br><small>무종 · 동북 끝</small></span><i class="n"></i></div>
+      <div class="king"><span><b>연왕 장도</b><br><small>계 · 모용세가</small></span><i class="n"></i></div>
+      <div class="king"><span><b>제왕 전도</b><br><small>임치 · 전영이 노린다</small></span><i class="n"></i></div>
+      <div class="king"><span><b>교동 · 제북</b><br><small>전시 · 전안 · 전영이 삼킨다</small></span><i class="c"></i></div>
+    </div>
+    <div class="legend"><span><i style="background:#2b2b33;box-shadow:0 0 0 2px #c9a646 inset"></i>초에 붙음</span><span><i style="background:#b4322b"></i>한</span><span><i style="background:#8a8a7a"></i>바람 부는 대로</span><span>· 의제는 어디에도 없다 — 침현으로 가는 길 위에 있다</span></div>
+  </div>
+  <div class="forces">
+    <div class="force cho"><b>초 · 팽성</b>항우 · 우희 · 범증 · 종리매 · 용저 · 계포 · 항백 · 영포 · 진평. 남궁세가가 곁, 마교의 강동이 아래.</div>
+    <div class="force han"><b>한 · 한중</b>유방 · 여치 · 소하 · 장량 · 번쾌 · 조참 · 주발 · 하후영 · 역이기. 무당이 문턱, 촉에 아미 · 청성 · 당가. 한신은 아직 초에.</div>
+    <div class="force"><b>소림 · 무당 · 화산 · 아미 · 청성</b>맹주 소림은 맹이 곧 자리. 무당은 한을 보고, 화산은 「진의 개」 소리를 듣고, 아미는 산문 밖에 관심 없는 얼굴, 청성은 식량길을 판다.</div>
+    <div class="force"><b>곤륜 · 공동 · 점창 · 종남 · 개방 · 마교</b>곤륜은 말을 팔고, 공동은 장한을 베고 싶고, 점창은 독을 양쪽에 팔고, 종남은 함양 지하 창고를 지키고, 개방은 소식을 팔고, 마교는 항우가 이기면 정파가 된다.</div>
+    <div class="force clan"><b>남궁세가 · 안휘</b>검의 명가. 항우의 처가뻘. 초가 이겨야 집안이 산다.</div>
+    <div class="force clan"><b>사천당가 · 촉</b>독과 암기. 한중에 갇힌 유방의 등 뒤. 한에 값을 부른다.</div>
+    <div class="force clan"><b>제갈세가 · 융중</b>돈으로 싸우는 책사. 양쪽에 판다. 진평의 금줄.</div>
+    <div class="force clan"><b>하북팽가 · 조 / 모용세가 · 연</b>팽가는 장이와 진여 사이에 낀 도법의 집안. 모용은 가장 멀고 가장 부유, 중원을 사려 한다.</div>
+  </div>
+</div></section>
+
+<!-- 인물 -->
+<section class="sec alt" id="people"><div class="wrap">
+  <div class="eyebrow"><span class="seal">四</span>인물 83</div>
+  <h2>이름은 역사 그대로, 사람은 전부 여자<small>카드를 누르면 신상이 열려요</small></h2>
+  <p class="lead">초한 쪽은 이름 · 성격 · 자리 · 업적을 그대로 두고 부부 관계와 덩치만 바꿨어요. 우희는 항우의 그림자이자 검, 여치는 유방의 동업자, 번쾌와 용저는 체구는 작고 힘은 그대로. 범증은 마흔의 차가운 군사. 무림 · 시민 · 세가의 이름은 전부 창작이에요. 겉모습은 모두 서른을 넘어 보이지 않아요 — 나이는 말투와 자리로만.</p>
+  <div class="tabs" role="tablist" id="ptabs"></div>
+  <p class="pcount" id="pcount"></p>
+  <div class="people" id="plist"></div>
+</div></section>
+
+<!-- 강호록 -->
+<section class="sec" id="record"><div class="wrap">
+  <div class="eyebrow"><span class="seal">五</span>강호록</div>
+  <h2>매 답변 끝에 죽간 한 장<small>江湖錄 · 패옥을 누르면 펼쳐져요</small></h2>
+  <p class="lead">모든 답변 맨 아래 패옥 한 줄이 떠요. 날짜 · 때 · 장소 · 판세 · 경지 · 소지금이 한 줄로 보이고, 누르면 죽간이 펼쳐지며 인장 다섯 개가 탭이에요. 둘러보기는 턴을 쓰지 않고, 버튼을 누를 때만 말이 가요.</p>
+  <div class="gh">
+    <div class="shot"><img id="ghimg" src="img/setup.webp" alt="강호록 화면" width="600" height="676"></div>
+    <div>
+      <div class="seals" role="tablist" id="ghtabs">
+        <button class="wide" data-g="setup" aria-selected="true">시작</button><button data-g="list">명부</button><button data-g="map">지도</button><button data-g="me">신상</button><button data-g="go">서신</button><button data-g="news">풍문</button>
+      </div>
+      <div class="desc" id="ghdesc"></div>
+      <div class="slip" style="margin-top:18px;padding-top:26px">
+        <h3>강호록이 보내는 말</h3>
+        <p style="font-size:14px">버튼은 채팅에 이런 머리말을 보내요. 직접 쳐도 똑같이 알아들어요.</p>
+        <div class="rules">
+          <div><b>[이동] 팽성(으)로 간다.</b>며칠 길인지는 지리를 따라요. 가는 동안 세상에서 일어난 일이 한두 줄.</div>
+          <div><b>[서신] 소하에게: …</b>전서구 이틀, 사람 열흘. 그 거리만큼 뒤에 답장이 와요.</div>
+          <div><b>[다음 달] 다음 달로 넘어간다.</b>달을 하나 넘기고 그사이 일을 알린 뒤 장면이 이어져요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 시작 상황 -->
+<section class="sec alt" id="starts"><div class="wrap">
+  <div class="eyebrow"><span class="seal">六</span>시작 상황 12</div>
+  <h2>고사성어 열둘<small>어느 자리에서든, 이름 · 성별 · 자리 · 소지금은 강호록 첫 화면에서</small></h2>
+  <p class="lead">아홉은 기원전 206년 3월 한 판, 둘은 늦게 들어오기, 하나는 아무것도 정하지 않은 커스텀이에요. 자리는 어느 시작에서든 「직접 적기」로 바꿀 수 있고, 소지금도 직접 적을 수 있어요.</p>
+  <div class="starts" id="stlist"></div>
+</div></section>
+
+<!-- 알아 두기 -->
+<section class="sec" id="know"><div class="wrap">
+  <div class="eyebrow"><span class="seal">七</span>알아 두기</div>
+  <h2>시작하기 전에</h2>
+  <div class="know">
+    <div><b>성인 전용</b>등장인물은 모두 20세 이상의 성인이에요. 미성년자는 나오지 않아요. 설정상 나이(범증 마흔, 혜정 쉰둘)는 그대로 두고 겉모습만 서른 아래로 그려요.</div>
+    <div><b>전원 여성 · TS</b>이름과 성격과 자리는 역사 그대로, 성별만 바뀌었어요. 「얼굴 없는 자리」(의제 · 병사 · 상인)만 남성 단역일 수 있어요. 여성 유저는 백합 전개로 자연스럽게 받아요.</div>
+    <div><b>서로 원하는 관계</b>연애와 성인 장면은 서로 원하는 성인 사이에서만. 당신과 마음을 확인한 사람은 당신 말고 누구와도 연애하지 않아요.</div>
+    <div><b>당신은 죽지 않아요</b>AI가 제 판단으로 당신을 죽이지 않아요. 희생을 쓰고 싶으면 당신이 직접 적어요. 악당은 없어요 — 항우도 유방도 마교도 각자의 이유로 움직여요.</div>
+    <div><b>고증은 반만</b>초한 쪽 사실(지명 · 관직 · 인물 관계 · 청동기 소품)은 지키고, 구파일방은 천 년 뒤 문파들이지만 무협의 관습으로 그냥 써요. 무공 이름도 장르에서 빌린 이름이에요. 종이 · 유리잔 · 의자 · 국수는 없어요.</div>
+    <div><b>두 곳에서 같은 이야기</b>루나톡과 에덴챗 둘 다에서 같은 인물 · 같은 강호록으로 해요. 어느 쪽이든 시작 상황 첫 메시지의 강호록에서 이름 · 성별 · 자리 · 소지금을 고르면 이야기가 시작돼요.</div>
+  </div>
+</div></section>
+
+<!-- 끝 -->
+<section class="end"><div class="wrap">
+  <div class="kanji">行雲流水</div>
+  <p>구름 가듯, 물 흐르듯. 정해진 자리도, 기다리는 사람도 없다. 그 천하 어딘가에서, 한 사람이 눈을 떴다.</p>
+  <div class="btns" style="justify-content:center"><a class="btn" data-play="luna" href="#">루나톡에서 하기</a><a class="btn ghost" data-play="eden" href="#">에덴챗에서 하기</a></div>
+  <div class="visits" data-site="chohan"></div>
+  <div class="foot">인물 · 세력 · 사건은 모두 창작이며, 역사 인물의 이름과 자리만 빌렸어요. 무림 · 시민 · 세가 인물은 실존 인물이 아니에요.</div>
+</div></section>
+</main>
+
+<div class="snd" id="snd" hidden><span class="ttl off" id="sndttl">테마곡 준비 중</span><button id="sndbtn" aria-label="테마곡 켜고 끄기">♪</button></div>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true"><div class="box" id="popbox"></div></div>
+
+<script src="people.js?v=1"></script>
+<script src="/count.js" defer></script>
+<script>
+(function(){
+var LUNA_URL = "https://lunatalk.chat/character/detail/76606";
+var EDEN_URL = "https://www.eden-chat.com/works/9c1e1cfa-7ca7-410a-a51b-00da48ec7880";
+var FACES_READY = false;   // 얼굴 그림(itimg chohan/face/코드.webp)을 올린 뒤 true 로
+var IMG = "https://itimg.kr/8265/chohan/";
+var TRACKS = [{t:"江湖錄 · 강호록 (테마)", f:"audio/theme.mp3"}];
+
+// 버튼 주소
+document.querySelectorAll("[data-play]").forEach(function(a){
+  var url = a.getAttribute("data-play")==="luna" ? LUNA_URL : EDEN_URL;
+  if(url){ a.href = url; a.target="_blank"; a.rel="noopener"; } else { a.setAttribute("aria-disabled","true"); a.textContent += " · 준비 중"; }
+});
+
+// ---------- 인물 ----------
+var GROUPS = [["all","전체"],["초한","초 · 한 · 그 사이"],["무림","구파일방 · 마교"],["세가","오대세가"],["시민","시민"]];
+var TEAM_CLS = {"초":"cho","한":"han","그 사이":"han","시민":""};
+function faceCls(p){ if(TEAM_CLS[p.team]!=null) return TEAM_CLS[p.team]; return p.group==="세가"?"clan":"sect"; }
+function face(p, big){
+  var inner = FACES_READY ? '<img src="'+IMG+'face/'+p.code+'.webp" alt="" loading="lazy">' : p.name.slice(0,1);
+  return '<span class="face '+faceCls(p)+'">'+inner+'</span>';
+}
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var people = window.PEOPLE || [], cur = "all";
+var tabs = document.getElementById("ptabs"), list = document.getElementById("plist"), cnt = document.getElementById("pcount");
+GROUPS.forEach(function(g){
+  var b = document.createElement("button"); b.className="tab"; b.setAttribute("role","tab"); b.textContent = g[1]; b.dataset.g = g[0];
+  b.setAttribute("aria-selected", g[0]===cur ? "true" : "false");
+  b.onclick = function(){ cur = g[0]; tabs.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected", x.dataset.g===cur?"true":"false"); }); renderPeople(); };
+  tabs.appendChild(b);
+});
+function renderPeople(){
+  var rows = people.filter(function(p){ return cur==="all" || p.group===cur; });
+  cnt.textContent = rows.length + "명" + (cur==="all" ? " · 초한 24 · 무림 34 · 세가 15 · 시민 10" : "");
+  list.innerHTML = rows.map(function(p, i){
+    return '<button class="pc" data-i="'+people.indexOf(p)+'">'+face(p)+'<span class="nm"><b>'+esc(p.name)+(p.hanja?'<small>'+esc(p.hanja)+'</small>':'')+'<span class="tg">'+esc(p.team)+'</span></b><em>'+esc(p.role)+(p.alias?' · '+esc(p.alias):'')+'</em><p>'+esc(p.line)+'</p></span></button>';
+  }).join("");
+}
+renderPeople();
+var pop = document.getElementById("pop"), box = document.getElementById("popbox"), lastFocus = null;
+list.addEventListener("click", function(e){
+  var b = e.target.closest(".pc"); if(!b) return;
+  var p = people[+b.dataset.i]; lastFocus = b;
+  box.innerHTML = '<button class="x" id="popx" aria-label="닫기">×</button><div class="hd">'+face(p,true)+'<div><h3>'+esc(p.name)+(p.hanja?'<small>'+esc(p.hanja)+'</small>':'')+'</h3><div class="meta">'+esc(p.team)+' · '+esc(p.role)+(p.alias?' · 별호 '+esc(p.alias):'')+'</div></div></div>'
+    +'<div class="kv"><div><span>소속</span>'+esc(p.team)+'</div><div><span>자리</span>'+esc(p.role)+'</div><div><span>나이(설정)</span>'+(p.age?p.age+'세':'—')+'</div><div><span>별호</span>'+(p.alias?esc(p.alias):'—')+'</div>'+(p.land?'<div style="grid-column:1/-1"><span>땅</span>'+esc(p.land)+'</div>':'')+'</div>'
+    +'<div class="line">'+esc(p.line)+'</div>'
+    +'<div class="note">속사정과 넘지 않는 선은 이야기 안에서 만나요. 겉모습은 서른을 넘어 보이지 않게 그려요.</div>';
+  pop.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("popx").focus();
+});
+function closePop(){ pop.hidden = true; document.body.style.overflow = ""; if(lastFocus) lastFocus.focus(); }
+pop.addEventListener("click", function(e){ if(e.target===pop || e.target.id==="popx") closePop(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !pop.hidden) closePop(); });
+
+// ---------- 강호록 탭 ----------
+var GH = {
+  setup:{img:"setup.webp", h:"시작 — 첫 메시지의 강호록", d:["시작 상황을 고르면 첫 메시지에 시작 화면이 떠요. 이름(비우면 지금 쓰는 이름) · 성별 · 자리 · 소지금 · 사정을 적어요.","자리는 그 시작 상황의 자리(정파 제자 · 초의 낭중 …)를 그대로 받거나 「직접 적기」로 내가 정해요. 문파 · 집안 · 하는 일은 고르는 칸이 따로 있어요.","소지금은 비우면 자리마다의 기본값(문파 제자 200전 · 세가 5,000전 · 한의 신참 100전 …). 「이야기 시작」을 누르면 [시작 설정] 한 줄이 가고, 그곳 사람들이 당신을 맞아요."], say:"[시작 설정] 시작: 파부침주(기원전 206년(을미) 3월) · 성별: 여 · 자리: 정파 제자 · 문파: 무당 · 소지금: 200전"},
+  list:{img:"list.webp", h:"명부 — 지금 이 자리 · 만난 사람", d:["지금 장면에 있는 사람이 위, 그동안 만난 사람이 아래. 이름 옆에 소속, 아래로 홍실이 마음만큼 길어져요(낯섦 → 아는 사이 → 벗 → 신뢰 → 연인).","사람을 누르면 신상과 서신 칸이 열려요. 그 자리에 없는 사람에게 보낸 서신은 거리만큼 걸려 답장이 와요.","얼굴 그림은 작품을 공개할 때 들어가요."], say:"[서신] 소하에게: 쌀이 보름 치라 들었습니다. 길을 하나 압니다."},
+  map:{img:"map.webp", h:"지도 — 판세와 열여덟 왕", d:["초의 천하 0에서 한의 천하 100까지, 세상의 기울기가 한 줄로. 시작은 25 「패왕의 시대」.","열여덟 왕이 지금 어느 쪽에 붙었는지 점으로 보여요(초 · 한 · 바람 부는 대로).","판세는 당신 개인의 일(연애 · 수련 · 거래)로는 안 움직여요. 사건이 터져야 움직이고, 그때마다 풍문이 붙어요."], say:""},
+  me:{img:"me.webp", h:"신상 — 나", d:["자리 · 맹과의 관계(산문 안 · 산문 밖 · 서명 안 함) · 경지와 내공(무림인이 아니면 세) · 소지금 · 지금 있는 곳 · 만난 사람 수.","경지 사다리는 지나온 계단이 옥색, 지금 계단이 붉은색. 내공이 100에 닿으면 다음 계단의 문 앞 — 문을 여는 건 깨달음이에요.","「다음 달로 넘기기」를 누르면 달을 하나 넘기고, 그사이 세상에서 일어난 일을 한두 줄 알려 준 뒤 장면이 이어져요."], say:"[다음 달] 다음 달로 넘어간다."},
+  go:{img:"go.webp", h:"서신 — 이동과 편지", d:["팽성 · 형양 · 낙양 · 함양 폐허 · 한중 · 임치 · 한단 · 강동 · 육 · 융중 · 계 · 촉. 누르면 그곳으로 가요. 며칠 길인지는 지리를 따라요(팽성 ↔ 형양 열흘, 함양 ↔ 한중은 잔도가 타서 한 달).","아래 칸에서 만난 사람 누구에게나 죽간 한 토막을 보낼 수 있어요. 전서구 이틀, 사람 열흘.","무림인의 경공은 이 숫자를 줄이지 않아요. 하루 이틀을 벌 뿐."], say:"[이동] 형양(으)로 간다."},
+  news:{img:"news.webp", h:"풍문 — 벽보와 받은 서신", d:["세상에 알려진 일이 벽보처럼 붙어요. 새 풍문이 오면 패옥 줄에 「풍문」 딱지가 떠요.","누가 당신에게 서신을 보냈으면 여기 비단(왕 · 가주)이나 죽간으로 와요. 「답하기」를 누르면 그 사람 신상의 서신 칸으로.","판세가 움직인 답변에는 반드시 풍문이 한 줄 더해져요. 풍문 없는 판세 이동은 없어요."], say:""}
+};
+var ghimg = document.getElementById("ghimg"), ghdesc = document.getElementById("ghdesc"), ghtabs = document.getElementById("ghtabs");
+function showGh(k){
+  var g = GH[k]; ghimg.src = "img/"+g.img; ghimg.alt = "강호록 · "+g.h;
+  ghdesc.innerHTML = '<h3>'+esc(g.h)+'</h3><ul>'+g.d.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'+(g.say?'<span class="say">'+esc(g.say)+'</span>':'');
+  ghtabs.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.g===k?"true":"false"); });
+}
+ghtabs.addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) showGh(b.dataset.g); });
+showGh("setup");
+
+// ---------- 시작 상황 ----------
+var STARTS = [
+  ["行雲流水","행운유수","기원전 206년 3월","커스텀 · 자리도 장소도 정하지 않음","아무도 만나지 않고 시작","적은 대로(비우면 300전)","구름 가듯, 물 흐르듯. 천하의 지금을 한 번 훑고, 그 어딘가에서 한 사람이 눈을 떠요. 당신이 적은 자리와 사정에서 시작해요.", true],
+  ["錦衣還鄕","금의환향","206년 3월 · 저녁","초의 낭중 · 팽성 패왕궁 문 앞","종리매 · 한신","500전","해가 지는 궁문 앞, 새로 든 낭중의 자리는 줄 끝. 바로 옆에 낡은 회색 포의 마른 장신 낭중이 서 있어요."],
+  ["暗渡陳倉","암도진창","206년 3월 · 비 오는 밤","한의 신참(병사 · 서기 · 마부) · 남정","소하 · 번쾌","100전","잔도가 탄 뒤의 한중. 등잔 하나 아래 승상이 도망병의 수를 세고, 제 몸보다 큰 방패를 멘 장수가 도망병 하나를 끌고 들어와요."],
+  ["逐鹿","축록","206년 3월 · 안개 낀 새벽","진 왕가의 후손 · 함양 폐허","묵연 · 서령","300전","석 달을 탄 진의 도읍. 재를 밟는 발소리에 종남의 검객이 돌아봐요. 「사슴을 잃은 땅에는 사냥꾼만 온다고.」"],
+  ["先則制人","선즉제인","206년 3월 · 흐린 낮","전영의 사람 · 임치","전영 · 모용추","2,000전","분봉에서 빠진 사람의 저택 마당에 모용세가의 비단 스무 필이 들어와요. 「먼저 움직이는 쪽이 이겨. 사람은, 네가 데려와.」"],
+  ["鴻門宴","홍문연","206년 3월 · 밤","세가의 자식(다섯 집안 중 하나) · 팽성 연회","남궁설 · 모용린","5,000전","천도 하례의 연회, 오대세가의 자식들이 한 상에. 상석의 패왕은 술잔을 들지 않고, 그 뒤 그림자에 은회색 머리의 검이 서 있어요."],
+  ["力拔山氣蓋世","역발산기개세","206년 3월 · 바람 부는 밤","마교의 사람 · 팽성 뒷골목 술집","단향 · 야율","300전","간판 없는 술집. 패왕 곁의 사람들이 밤마다 다녀가요 — 패왕만 모르고. 「본교가 그 그림자에 서는 날, 맹이고 뭐고 다 끝이야.」"],
+  ["破釜沈舟","파부침주","206년 3월 · 아침","정파 제자(아홉 문파 중 하나) · 함양 아방궁 터","혜정 · 명원","200전","열한 세력이 다시 한자리에. 장문인들이 앞에 서고 제자들은 뒤에. 뒤에 선 사람은 누가 어느 왕을 보고 있는지를 그날 처음 봐요."],
+  ["一飯千金","일반천금","206년 3월 · 아침","팽성 저자의 밥집 주인","소영 · 한신","3,000전","밥 한 끼 5전. 아침 첫 손님은 늘 같은 낭중. 뒷문으로 거지가 머리를 들이밀어요. 「저 창잡이 말이야, 절정이야.」"],
+  ["乾坤一擲","건곤일척","206년 3월 · 밤","개방의 거지 · 팽성 본단","취선 · 백결","50전","무너진 사당, 깨진 향로 위에서 주사위 두 알이 굴러요. 「홀이면 초, 짝이면 한. …어, 하나가 모서리로 섰네.」"],
+  ["背水陣","배수진","기원전 204년 10월 · 안개 낀 새벽 · 판세 60","한신의 병사 · 정형 강가","한신 · 장이","100전","두 해가 흘렀어요. 조군 20만 앞에 한군 만 명이 강을 등지고 섰어요. 뒤는 물. 늦게 들어오는 자리예요."],
+  ["四面楚歌","사면초가","기원전 202년 12월 · 눈 내리는 밤 · 판세 85","초의 낭중 · 해하 초군 진영","우희 · 항우","500전","네 해가 흘렀어요. 사방에서 초의 노래. 남은 것은 팔백 기. 그 사람이 처음으로 낭중 쪽을 봐요. 「네 이름이 뭐라 했지.」"]
+];
+document.getElementById("stlist").innerHTML = STARTS.map(function(s, i){
+  return '<div class="st'+(s[7]?' main':'')+'"><span class="n">'+(s[7]?'기본':String(i+1).padStart(2,"0"))+'</span><h3>'+esc(s[1])+'<small>'+esc(s[0])+'</small></h3><div class="when">'+esc(s[2])+' · '+esc(s[3])+'</div><p>'+esc(s[6])+'</p><div class="meet">처음 만나는 사람 · '+esc(s[4])+' <span class="mo">· 소지금 '+esc(s[5])+'</span></div></div>';
+}).join("");
+
+// ---------- 테마곡 ----------
+var snd = document.getElementById("snd"), sb = document.getElementById("sndbtn"), st = document.getElementById("sndttl");
+var au = null, on = false;
+function sndReady(ok){ snd.hidden = false; if(ok){ st.textContent = TRACKS[0].t; st.classList.remove("off"); } else { st.textContent = "테마곡 준비 중"; st.classList.add("off"); sb.disabled = true; sb.style.opacity=".5"; } }
+try{
+  au = new Audio(); au.preload = "metadata"; au.loop = true; au.volume = 0.55;
+  au.addEventListener("loadedmetadata", function(){ sndReady(true); });
+  au.addEventListener("error", function(){ sndReady(false); });
+  au.src = TRACKS[0].f;
+}catch(e){ sndReady(false); }
+sb.onclick = function(){ if(!au) return; if(on){ au.pause(); on=false; sb.textContent="♪"; } else { au.play().then(function(){ on=true; sb.textContent="❚❚"; }).catch(function(){}); } };
+})();
+</script>
+</body>
+</html>
