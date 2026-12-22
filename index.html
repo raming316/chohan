@@ -218,11 +218,46 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
 .visits{margin-top:14px;min-height:1.75em;color:var(--gold);font-size:13px}
 .foot{font-size:12px;color:var(--mute);margin-top:20px}
 
-/* 소리 */
-.snd{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px}
-.snd button{width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#2a211b,#1a1410);border:1px solid #4a3a2a;color:#e7d9b8;font-size:20px;box-shadow:0 5px 14px rgba(0,0,0,.5)}
-.snd .ttl{background:rgba(20,18,16,.9);border:1px solid #4a3a2a;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--dim);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 소리 · 재생 목록 */
+.snd{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.snd .fab{display:flex;align-items:center;gap:8px}
+.snd .fab button{width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#2a211b,#1a1410);border:1px solid #4a3a2a;color:#e7d9b8;font-size:20px;box-shadow:0 5px 14px rgba(0,0,0,.5);position:relative}
+.snd .fab button.on:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(201,166,70,.55);animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.snd .ttl{background:rgba(20,18,16,.92);border:1px solid #4a3a2a;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--dim);max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font:inherit;font-size:12.5px}
 .snd .ttl.off{color:var(--mute)}
+.mp{width:300px;max-width:calc(100vw - 32px);border-radius:14px;background:rgba(20,18,16,.96);border:1px solid #4a3a2a;box-shadow:0 14px 40px rgba(0,0,0,.6);padding:14px 14px 12px;color:var(--tx)}
+.mp .hd{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:8px}
+.mp .hd button{background:none;border:0;color:var(--mute);font-size:18px;line-height:1;padding:0 2px}
+.mp .now{display:flex;gap:10px;align-items:center}
+.mp .now .seal{width:40px;height:40px;border-radius:6px;flex:none;background:linear-gradient(180deg,#c43b32,#8d231d);border:2px solid #f1d7c0;color:#fbe9d6;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 2px 0 #5a1511}
+.mp .now b{display:block;font-size:14.5px;color:var(--cream);line-height:1.3}
+.mp .now small{color:var(--mute);font-size:11.5px}
+.mp .seek{margin:10px 0 4px;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mp input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) var(--p,0%),#3a3027 var(--p,0%));outline:none}
+.mp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--cream);border:1px solid #8d231d;cursor:pointer}
+.mp input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--cream);border:1px solid #8d231d;cursor:pointer}
+.mp .ctl{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 8px}
+.mp .ctl button{width:36px;height:36px;border-radius:50%;border:1px solid #4a3a2a;background:#1c1915;color:var(--tx);font-size:14px;display:grid;place-items:center}
+.mp .ctl button.big{width:44px;height:44px;background:linear-gradient(180deg,#c43b32,#8d231d);border-color:#f1d7c0;color:#fff;font-size:17px}
+.mp .ctl button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.mp .ctl button small{position:absolute;font-size:8px;margin:14px 0 0 14px;font-weight:700}
+.mp .vol{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.mp .vol button{background:none;border:0;color:var(--tx);font-size:15px;width:26px;padding:0}
+.mp .vol output{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.mp ol{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid #3a3027}
+.mp li button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:7px 6px;border-radius:8px;color:var(--dim);font-size:13px}
+.mp li button:hover{background:#1c1915}
+.mp li button .n{width:18px;color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.mp li button .t{flex:1;min-width:0}
+.mp li button .t b{display:block;color:var(--tx);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp li button .t small{color:var(--mute);font-size:11px}
+.mp li button .d{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.mp li.cur button{background:#241d16}
+.mp li.cur button .t b{color:var(--gold)}
+.mp li.cur button .n{color:var(--red)}
+.mp .hint{font-size:11px;color:var(--mute);margin-top:8px;text-align:center}
+@media(max-width:520px){.snd{right:10px;bottom:10px}.mp{width:calc(100vw - 20px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -423,7 +458,24 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
 </div></section>
 </main>
 
-<div class="snd" id="snd" hidden><span class="ttl off" id="sndttl">테마곡 준비 중</span><button id="sndbtn" aria-label="테마곡 켜고 끄기">♪</button></div>
+<div class="snd" id="snd">
+  <div class="mp" id="mp" hidden role="region" aria-label="재생 목록">
+    <div class="hd"><span>江湖之音 · 재생 목록</span><button type="button" id="mpClose" aria-label="닫기">×</button></div>
+    <div class="now"><span class="seal" id="mpSeal">江</span><div><b id="mpTitle">—</b><small id="mpSub"></small></div></div>
+    <div class="seek"><span id="mpCur">0:00</span><input type="range" id="mpSeek" min="0" max="1000" value="0" aria-label="재생 위치"><span id="mpDur">0:00</span></div>
+    <div class="ctl">
+      <button type="button" id="mpRep" aria-pressed="true" title="반복: 전체">🔁</button>
+      <button type="button" id="mpPrev" aria-label="이전 곡">⏮</button>
+      <button type="button" id="mpPlay" class="big" aria-label="재생">▶</button>
+      <button type="button" id="mpNext" aria-label="다음 곡">⏭</button>
+      <button type="button" id="mpShuf" aria-pressed="false" title="무작위">🔀</button>
+    </div>
+    <div class="vol"><button type="button" id="mpMute" aria-label="음소거">🔊</button><input type="range" id="mpVol" min="0" max="100" value="50" aria-label="볼륨"><output id="mpVolV">50%</output></div>
+    <ol id="mpList"></ol>
+    <div class="hint" id="mpHint" hidden>브라우저가 자동 재생을 막았어요 — 아무 곳이나 누르면 시작해요</div>
+  </div>
+  <div class="fab"><button type="button" class="ttl off" id="sndttl">테마곡 준비 중</button><button type="button" id="sndbtn" aria-label="재생 목록 열기">♪</button></div>
+</div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true"><div class="box" id="popbox"></div></div>
 
 <script src="people.js?v=1"></script>
@@ -434,7 +486,11 @@ var LUNA_URL = "https://lunatalk.chat/character/detail/76606";
 var EDEN_URL = "https://www.eden-chat.com/works/9c1e1cfa-7ca7-410a-a51b-00da48ec7880";
 var FACES_READY = false;   // 얼굴 그림(itimg chohan/face/코드.webp)을 올린 뒤 true 로
 var IMG = "https://itimg.kr/8265/chohan/";
-var TRACKS = [{t:"江湖錄 · 강호록 (테마)", f:"audio/theme.mp3"}];
+var TRACKS = [
+  {t:"江湖錄 · 강호록", s:"메인 테마 · 피리에서 북으로, 북에서 현으로", f:"audio/theme.mp3", k:"江"},
+  {t:"行雲流水 · 행운유수", s:"길 위의 테마 · 구름 가듯, 물 흐르듯", f:"audio/road.mp3", k:"行"},
+  {t:"四面楚歌 · 사면초가", s:"해하의 밤 · 사방에서 초의 노래", f:"audio/gaixia.mp3", k:"楚"}
+];
 
 // 버튼 주소
 document.querySelectorAll("[data-play]").forEach(function(a){
@@ -518,17 +574,59 @@ document.getElementById("stlist").innerHTML = STARTS.map(function(s, i){
   return '<div class="st'+(s[7]?' main':'')+'"><span class="n">'+(s[7]?'기본':String(i+1).padStart(2,"0"))+'</span><h3>'+esc(s[1])+'<small>'+esc(s[0])+'</small></h3><div class="when">'+esc(s[2])+' · '+esc(s[3])+'</div><p>'+esc(s[6])+'</p><div class="meet">처음 만나는 사람 · '+esc(s[4])+' <span class="mo">· 소지금 '+esc(s[5])+'</span></div></div>';
 }).join("");
 
-// ---------- 테마곡 ----------
-var snd = document.getElementById("snd"), sb = document.getElementById("sndbtn"), st = document.getElementById("sndttl");
-var au = null, on = false;
-function sndReady(ok){ snd.hidden = false; if(ok){ st.textContent = TRACKS[0].t; st.classList.remove("off"); } else { st.textContent = "테마곡 준비 중"; st.classList.add("off"); sb.disabled = true; sb.style.opacity=".5"; } }
-try{
-  au = new Audio(); au.preload = "metadata"; au.loop = true; au.volume = 0.55;
-  au.addEventListener("loadedmetadata", function(){ sndReady(true); });
-  au.addEventListener("error", function(){ sndReady(false); });
-  au.src = TRACKS[0].f;
-}catch(e){ sndReady(false); }
-sb.onclick = function(){ if(!au) return; if(on){ au.pause(); on=false; sb.textContent="♪"; } else { au.play().then(function(){ on=true; sb.textContent="❚❚"; }).catch(function(){}); } };
+// ---------- 테마곡 · 재생 목록 ----------
+// 들어오면 1번 곡(강호록)이 50%로 자동 재생. 브라우저가 막으면 첫 클릭/키 입력에 시작.
+// 반복: all(전체 반복, 기본) → one(한 곡) → off(끝나면 멈춤). 볼륨 · 반복 · 무작위는 localStorage.
+var $ = function(id){ return document.getElementById(id); };
+var mp = $("mp"), sb = $("sndbtn"), st = $("sndttl"), mpPlay = $("mpPlay"), mpSeek = $("mpSeek"), mpVol = $("mpVol"), mpVolV = $("mpVolV"), mpMute = $("mpMute"), mpRep = $("mpRep"), mpShuf = $("mpShuf"), mpList = $("mpList"), mpHint = $("mpHint");
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+var vol = parseFloat(lsGet("chohan_vol")); if(!(vol>=0 && vol<=1)) vol = 0.5;
+var muted = lsGet("chohan_mute")==="1";
+var rep = lsGet("chohan_rep") || "all"; if(["all","one","off"].indexOf(rep)<0) rep = "all";
+var shuf = lsGet("chohan_shuf")==="1";
+var trk = 0, au = new Audio(), seeking = false, started = false;
+au.preload = "auto";
+function fmt(s){ if(!(s>=0)) return "0:00"; s = Math.floor(s); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+function applyVol(){ au.volume = muted ? 0 : vol; mpVol.value = Math.round((muted?0:vol)*100); mpVol.style.setProperty("--p", mpVol.value+"%"); mpVolV.textContent = mpVol.value+"%"; mpMute.textContent = (muted||vol===0) ? "🔇" : vol<0.5 ? "🔉" : "🔊"; }
+function renderRep(){ mpRep.setAttribute("aria-pressed", rep!=="off" ? "true" : "false"); mpRep.innerHTML = rep==="one" ? "🔂" : "🔁"; mpRep.title = rep==="all" ? "반복: 전체" : rep==="one" ? "반복: 한 곡" : "반복: 끔"; mpShuf.setAttribute("aria-pressed", shuf?"true":"false"); }
+function render(){
+  var T = TRACKS[trk], on = !au.paused && !au.ended;
+  $("mpTitle").textContent = T.t; $("mpSub").textContent = T.s; $("mpSeal").textContent = T.k;
+  mpPlay.textContent = on ? "❚❚" : "▶"; mpPlay.setAttribute("aria-label", on ? "일시정지" : "재생");
+  sb.classList.toggle("on", on); st.textContent = (on ? "♪ " : "") + T.t; st.classList.toggle("off", !on);
+  Array.prototype.forEach.call(mpList.children, function(li, i){ li.classList.toggle("cur", i===trk); });
+}
+mpList.innerHTML = TRACKS.map(function(T,i){ return '<li><button type="button" data-i="'+i+'"><span class="n">'+("0"+(i+1)).slice(-2)+'</span><span class="t"><b>'+esc(T.t)+'</b><small>'+esc(T.s)+'</small></span><span class="d" id="mpD'+i+'">—</span></button></li>'; }).join("");
+TRACKS.forEach(function(T,i){ var a = new Audio(); a.preload = "metadata"; a.addEventListener("loadedmetadata", function(){ $("mpD"+i).textContent = fmt(a.duration); if(i===trk) $("mpDur").textContent = fmt(a.duration); }); a.src = T.f; });
+function load(i, play){ trk = (i+TRACKS.length)%TRACKS.length; au.src = TRACKS[trk].f; mpSeek.value = 0; mpSeek.style.setProperty("--p","0%"); $("mpCur").textContent = "0:00"; render(); if(play) playMusic(); }
+function playMusic(){ var p = au.play(); if(p && p.then) p.then(function(){ started = true; mpHint.hidden = true; render(); }).catch(function(){ mpHint.hidden = false; render(); }); }
+function pick(dir){ if(shuf && TRACKS.length>1){ var n; do{ n = Math.floor(Math.random()*TRACKS.length); }while(n===trk); return n; } return (trk+dir+TRACKS.length)%TRACKS.length; }
+au.addEventListener("timeupdate", function(){ if(seeking || !(au.duration>0)) return; var p = au.currentTime/au.duration; mpSeek.value = Math.round(p*1000); mpSeek.style.setProperty("--p", (p*100)+"%"); $("mpCur").textContent = fmt(au.currentTime); });
+au.addEventListener("loadedmetadata", function(){ $("mpDur").textContent = fmt(au.duration); });
+au.addEventListener("play", render); au.addEventListener("pause", render);
+au.addEventListener("ended", function(){ if(rep==="one"){ au.currentTime = 0; playMusic(); } else if(rep==="all" || shuf){ load(pick(1), true); } else if(trk < TRACKS.length-1){ load(trk+1, true); } else { render(); } });
+au.addEventListener("error", function(){ st.textContent = "테마곡을 불러오지 못했어요"; st.classList.add("off"); });
+mpSeek.addEventListener("input", function(){ seeking = true; if(au.duration>0) $("mpCur").textContent = fmt(mpSeek.value/1000*au.duration); mpSeek.style.setProperty("--p", (mpSeek.value/10)+"%"); });
+mpSeek.addEventListener("change", function(){ if(au.duration>0) au.currentTime = mpSeek.value/1000*au.duration; seeking = false; });
+mpPlay.onclick = function(){ if(au.paused) playMusic(); else au.pause(); };
+$("mpPrev").onclick = function(){ if(au.currentTime > 3 && !shuf){ au.currentTime = 0; } else load(pick(-1), true); };
+$("mpNext").onclick = function(){ load(pick(1), true); };
+mpRep.onclick = function(){ rep = rep==="all" ? "one" : rep==="one" ? "off" : "all"; lsSet("chohan_rep", rep); renderRep(); };
+mpShuf.onclick = function(){ shuf = !shuf; lsSet("chohan_shuf", shuf?"1":"0"); renderRep(); };
+mpVol.oninput = function(){ vol = mpVol.value/100; muted = false; applyVol(); lsSet("chohan_vol", String(vol)); lsSet("chohan_mute","0"); };
+mpMute.onclick = function(){ if(vol===0){ vol = 0.5; muted = false; } else muted = !muted; applyVol(); lsSet("chohan_vol", String(vol)); lsSet("chohan_mute", muted?"1":"0"); };
+mpList.addEventListener("click", function(e){ var b = e.target.closest("button[data-i]"); if(!b) return; var i = +b.dataset.i; if(i===trk){ if(au.paused) playMusic(); else au.pause(); } else load(i, true); });
+function togglePanel(open){ mp.hidden = open===undefined ? !mp.hidden : !open; sb.setAttribute("aria-label", mp.hidden ? "재생 목록 열기" : "재생 목록 닫기"); }
+sb.onclick = function(){ togglePanel(); };
+st.onclick = function(){ if(au.paused) playMusic(); else au.pause(); };
+$("mpClose").onclick = function(){ togglePanel(false); };
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !mp.hidden && pop.hidden) togglePanel(false); });
+// 자동 재생: 들어오자마자 시도하고, 막히면 첫 상호작용 때 한 번 더
+applyVol(); renderRep(); load(0, false);
+playMusic();
+function firstGesture(){ if(!started && au.paused){ playMusic(); } document.removeEventListener("pointerdown", firstGesture); document.removeEventListener("keydown", firstGesture); document.removeEventListener("touchstart", firstGesture); }
+document.addEventListener("pointerdown", firstGesture); document.addEventListener("keydown", firstGesture); document.addEventListener("touchstart", firstGesture);
 })();
 </script>
 </body>
