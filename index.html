@@ -131,6 +131,11 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
 .king small{color:#6a5630;font-size:11.5px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#4a3a1a;margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.landmap{margin:0 0 26px;border-radius:14px;overflow:hidden;border:1px solid rgba(201,166,70,.35);box-shadow:0 14px 40px rgba(0,0,0,.55);background:#1c1915}
+.landmap a{display:block;cursor:zoom-in}
+.landmap img{width:100%;aspect-ratio:4/3}
+.landmap figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;font-size:13px;color:var(--dim);background:rgba(0,0,0,.35);border-top:1px solid rgba(201,166,70,.2)}
+.landmap figcaption b{color:var(--gold);font-weight:600;letter-spacing:.1em}
 .forces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
 @media(max-width:900px){.forces{grid-template-columns:repeat(2,1fr)}}
 .force{background:var(--ink3);border:1px solid #3a3027;border-left:4px solid var(--jade);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--dim)}
@@ -279,7 +284,7 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
     <h1>초한강호담</h1>
     <p class="sub">기원전 206년. 진(秦)은 재가 되었고, 천하는 열여덟으로 갈라졌다.<br>왕들은 전쟁을 하고, 강호는 그 그림자에서 움직인다.<br><b>땅도, 사람도, 마음껏 정복하라.</b> 초한지는 그 밑에 깔려 있을 뿐이다.</p>
     <div class="chips"><span class="chip r">성인 전용</span><span class="chip">전원 여성 · 84명</span><span class="chip">시작 상황 12</span><span class="chip j">매 답변 끝의 강호록</span><span class="chip">역사는 빌릴 뿐, 결말은 열려 있다</span></div>
-    <div class="btns"><a class="btn" data-play="luna" href="#">루나톡에서 하기</a><a class="btn ghost" data-play="eden" href="#">에덴챗에서 하기</a></div>
+    <div class="btns"><a class="btn" data-play="luna" href="#">루나톡에서 하기</a><a class="btn ghost" data-play="eden" href="#">에덴챗에서 하기</a><a class="btn ghost" id="galBtn" href="#" target="_blank" rel="noopener">🖼 그림 미리 보기</a></div>
     <div class="age">19 · 등장인물은 모두 20세 이상의 성인이에요</div>
   </div>
 </section>
@@ -355,6 +360,10 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
   <div class="eyebrow"><span class="seal">三</span>땅과 세력</div>
   <h2>열여덟 왕, 열한 세력, 다섯 집안<small>기원전 206년의 지도</small></h2>
   <p class="lead">항우가 함양에서 그은 선이에요. 중심에 패왕, 서쪽 구석에 한왕, 그 사이에 열여섯. 그 땅 위에 문파의 산문과 세가의 장원이 얹혀 있어요.</p>
+  <figure class="landmap">
+    <a href="img/land.webp" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/land.webp" alt="기원전 206년의 강호 지도 — 열여덟 왕의 땅, 문파의 산문, 세가의 장원, 길목" width="1800" height="1350" loading="lazy"></a>
+    <figcaption><span><b>江湖圖</b> · 기원전 206년 3월</span><span>■ 문파 본산 · ◆ 세가 장원 · ▲ 길목 · ✕ 함양 폐허 · 점선은 의제의 길 — 누르면 크게 보여요</span></figcaption>
+  </figure>
   <div class="slip">
     <h3>十八王 · 열여덟 왕</h3>
     <div class="map">
@@ -484,8 +493,11 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
 (function(){
 var LUNA_URL = "https://lunatalk.chat/character/detail/76606";
 var EDEN_URL = "https://www.eden-chat.com/works/9c1e1cfa-7ca7-410a-a51b-00da48ec7880";
-var FACES_READY = false;   // 얼굴 그림(itimg chohan/face/코드.webp)을 올린 뒤 true 로
+var FACES_READY = true;    // 얼굴 그림(itimg chohan/face/코드.webp) 84장 올림 2026-12-24
 var IMG = "https://itimg.kr/8265/chohan/";
+// 그림 전부 미리 보기(시란 외부이미지 미리보기) — 도구\미리보기_주소.py 가 만든 주소. 아직 안 올린 번호는 시란이 접어 둬요.
+var GALLERY_URL = "https://si-ran.com/preview?t=https%3A%2F%2Fitimg.kr%2F8265%2Fchohan%2F%EC%BA%90%EB%A6%AD%ED%84%B0%2F%EC%83%81%ED%99%A9.webp&c=hangu~uhui~beomjeung~jongrimae~yongjeo~gyepo~hangbaek~yeongpo~jinpyeong~yubang~yeochi~soha~jangryang~hansin~beonkwae~jocham~jubal~hahuyeong~yeokigi~paengwol~janghan~jeonyeong~jangi~jinyeo~uije~hyejeong~myeongwon~gongheo~okjin~cheongha~hyeonso~maeseol~hongryeon~jayeong~myeoljin~yeonhwa~jeongsim~songun~noka~chwiun~seolri~binghwa~hayeon~jeokyeom~hwaryeong~yusa~dokgoun~sara~myoyeon~hyeoneum~seoryeong~mukyeon~chwiseon~soyeong~baekgyeol~hyeolla~yayul~danhyang~yuma~chunnang~yakran~cheolmae~geumryeon~suryeon~bori~mukhyang~wolha~geumseul~soma~namgungryeo~namgungseol~namgunghyeon~dangryeong~dangsoso~dangheuk~jegalyeon~jegalso~jegalmuk~paenghwa~paenga~paengjin~moyongbi~moyongrin~moyongchu&l=X&s=0..18~20..39~50..58~400..418~420..423~450..458~600..602~700..706~710..718~720..721~730..731~800..811~850..860";
+var galBtn = document.getElementById("galBtn"); if (galBtn) galBtn.href = GALLERY_URL;
 var TRACKS = [
   {t:"江湖錄 · 강호록", s:"메인 테마 · 피리에서 북으로, 북에서 현으로", f:"audio/theme.mp3", k:"江"},
   {t:"行雲流水 · 행운유수", s:"길 위의 테마 · 구름 가듯, 물 흐르듯", f:"audio/road.mp3", k:"行"},
