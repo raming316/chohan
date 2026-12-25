@@ -145,6 +145,15 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
 
 /* 인물 */
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 20px}.pbar .tabs{margin:0}
+.psearch{position:relative;display:flex;align-items:center;flex:1 1 260px;max-width:420px;border:1px solid var(--paper3);border-radius:999px;background:rgba(0,0,0,.25);padding:0 10px 0 12px}
+.psearch .ico{color:var(--dim);font-size:17px;margin-right:6px}
+.psearch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--paper);font:inherit;font-size:14.5px;padding:9px 0;letter-spacing:.03em}
+.psearch input::placeholder{color:var(--dim);opacity:.8}.psearch input::-webkit-search-cancel-button{display:none}
+.psearch:focus-within{border-color:#f1d7c0;box-shadow:0 0 0 2px rgba(196,59,50,.25)}
+.psearch button{background:transparent;border:0;color:var(--dim);font-size:18px;line-height:1;padding:4px 2px;cursor:pointer}.psearch button:hover{color:#fff}
+.people .none{grid-column:1/-1;color:var(--dim);padding:24px 4px;text-align:center}
+mark.hit{background:transparent;color:#f3b2a8;font-weight:700}
 .tab{padding:8px 14px;border-radius:999px;border:1px solid var(--paper3);background:transparent;color:var(--dim);font-size:14.5px;letter-spacing:.05em}
 .tab[aria-selected=true]{background:linear-gradient(180deg,#c43b32,#8d231d);color:#fff;border-color:#f1d7c0;box-shadow:0 2px 0 #5a1511}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
@@ -405,7 +414,8 @@ h2 small{display:block;font-size:14px;letter-spacing:.2em;color:var(--mute);font
   <div class="eyebrow"><span class="seal">四</span>인물 84</div>
   <h2>이름은 역사 그대로, 사람은 전부 여자<small>카드를 누르면 신상이 열려요</small></h2>
   <p class="lead">초한 쪽은 이름 · 성격 · 자리 · 업적을 그대로 두고 부부 관계와 덩치만 바꿨어요. 우희는 항우의 그림자이자 검, 여치는 유방의 동업자, 번쾌와 용저는 체구는 작고 힘은 그대로. 범증은 마흔의 차가운 군사. 무림 · 시민 · 세가의 이름은 전부 창작이에요. 겉모습은 모두 서른을 넘어 보이지 않아요 — 나이는 말투와 자리로만.</p>
-  <div class="tabs" role="tablist" id="ptabs"></div>
+  <div class="pbar"><div class="tabs" role="tablist" id="ptabs"></div>
+    <label class="psearch"><span class="ico" aria-hidden="true">⌕</span><input id="psearch" type="search" placeholder="이름 · 별호 · 자리 · 문파 찾기 (초성도 돼요)" autocomplete="off" aria-label="인물 검색"><button type="button" id="pclear" aria-label="지우기" hidden>×</button></label></div>
   <p class="pcount" id="pcount"></p>
   <div class="people" id="plist"></div>
 </div></section>
@@ -527,13 +537,32 @@ GROUPS.forEach(function(g){
   b.onclick = function(){ cur = g[0]; tabs.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected", x.dataset.g===cur?"true":"false"); }); renderPeople(); };
   tabs.appendChild(b);
 });
-function renderPeople(){
-  var rows = people.filter(function(p){ return cur==="all" || p.group===cur; });
-  cnt.textContent = rows.length + "명" + (cur==="all" ? " · 초한 25 · 무림 34 · 세가 15 · 시민 10" : "");
-  list.innerHTML = rows.map(function(p, i){
-    return '<button class="pc" data-i="'+people.indexOf(p)+'">'+face(p)+'<span class="nm"><b>'+esc(p.name)+(p.hanja?'<small>'+esc(p.hanja)+'</small>':'')+'<span class="tg">'+esc(p.team)+'</span></b><em>'+esc(p.role)+(p.alias?' · '+esc(p.alias):'')+'</em><p>'+esc(p.line)+'</p></span></button>';
-  }).join("");
+/* 검색: 이름 · 한자 · 별호 · 자리 · 소속 · 한 줄 소개. 이름은 초성(ㅎㅇ → 항우)도 받는다 */
+var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function cho(s){ return String(s).replace(/[가-힣]/g, function(ch){ return CHO[Math.floor((ch.charCodeAt(0)-0xAC00)/588)]; }); }
+var q = "", qbox = document.getElementById("psearch"), qclr = document.getElementById("pclear");
+function norm(s){ return String(s==null?"":s).toLowerCase().replace(/\s+/g,""); }
+function matches(p){
+  if(!q) return true;
+  var hay = [p.name, p.hanja, p.alias, p.role, p.team, p.line, p.code].map(norm).join("\u0001");
+  if(hay.indexOf(q) >= 0) return true;
+  return /^[ㄱ-ㅎ]+$/.test(q) && cho(p.name).indexOf(q) >= 0;
 }
+function hl(s){ var t = esc(s); if(!q || /^[ㄱ-ㅎ]+$/.test(q)) return t; var i = norm(s).indexOf(q); if(i<0) return t; var raw = String(s==null?"":s); var pos = 0, k = 0; for(; pos<raw.length && k<i; pos++){ if(!/\s/.test(raw[pos])) k++; } var end = pos, m = 0; for(; end<raw.length && m<q.length; end++){ if(!/\s/.test(raw[end])) m++; } return esc(raw.slice(0,pos))+'<mark class="hit">'+esc(raw.slice(pos,end))+'</mark>'+esc(raw.slice(end)); }
+function renderPeople(){
+  var rows = people.filter(function(p){ return (cur==="all" || p.group===cur) && matches(p); });
+  if(q){ var tier = function(p){ var n = norm(p.name), a = norm(p.alias)+"\u0001"+norm(p.hanja); if(n.indexOf(q)===0 || (/^[ㄱ-ㅎ]+$/.test(q) && cho(p.name).indexOf(q)===0)) return 0; if(n.indexOf(q)>=0 || a.indexOf(q)>=0) return 1; if((norm(p.role)+"\u0001"+norm(p.team)).indexOf(q)>=0) return 2; return 3; };
+    rows = rows.map(function(p,i){ return [tier(p), i, p]; }).sort(function(x,y){ return x[0]-y[0] || x[1]-y[1]; }).map(function(r){ return r[2]; }); }
+  cnt.textContent = q ? ('「' + qbox.value.trim() + '」 ' + rows.length + '명') : (rows.length + "명" + (cur==="all" ? " · 초한 25 · 무림 34 · 세가 15 · 시민 10" : ""));
+  list.innerHTML = rows.length ? rows.map(function(p, i){
+    return '<button class="pc" data-i="'+people.indexOf(p)+'">'+face(p)+'<span class="nm"><b>'+hl(p.name)+(p.hanja?'<small>'+hl(p.hanja)+'</small>':'')+'<span class="tg">'+hl(p.team)+'</span></b><em>'+hl(p.role)+(p.alias?' · '+hl(p.alias):'')+'</em><p>'+hl(p.line)+'</p></span></button>';
+  }).join("") : '<p class="none">맞는 사람이 없어요. 다른 말로 찾아 보세요.</p>';
+  qclr.hidden = !q;
+}
+var qTimer = null;
+qbox.addEventListener("input", function(){ clearTimeout(qTimer); qTimer = setTimeout(function(){ q = norm(qbox.value); renderPeople(); }, 120); });
+qbox.addEventListener("keydown", function(e){ if(e.key==="Escape"){ qbox.value=""; q=""; renderPeople(); } });
+qclr.onclick = function(){ qbox.value=""; q=""; renderPeople(); qbox.focus(); };
 renderPeople();
 var pop = document.getElementById("pop"), box = document.getElementById("popbox"), lastFocus = null;
 list.addEventListener("click", function(e){
